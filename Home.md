@@ -5,6 +5,6 @@ These builds use:
 * mainline U-Boot SPL for loading U-Boot proper
 * mainline ARM Trusted Firmware with one patch to set the default baud rate to 1.5MBps like the other components.
 
-So everything is based primarily on mainline, open source code, similar to the approach described [here](https://stikonas.eu/wordpress/2019/09/15/blobless-boot-with-rockpro64/), the only binary blob being used is in the ARM Trusted Firmware for DisplayPort HDCP (`plat/rockchip/rk3399/drivers/dp/hdcp.bin`) and it isn't used for booting the system.
+So everything is based primarily on mainline, open source code, similar to the approach described [here](https://stikonas.eu/wordpress/2019/09/15/blobless-boot-with-rockpro64/), the only binary blob being used is in the ARM Trusted Firmware for DisplayPort HDCP (`plat/rockchip/rk3399/drivers/dp/hdcp.bin`) and it isn't directly involved in booting the system.
 
 By writing U-Boot with PCIe & NVMe support to SPI flash, a Linux distribution on an NVMe device (or on a USB disk, or using PXE boot) can be booted without any SD card or eMMC required.
