@@ -1,4 +1,4 @@
-Before trying to use SPI flash, I strongly recommend connecting a serial / UART console so that you can see more information about what's going on in the U-Boot and Linux console messages.
+Before trying to use SPI flash, I strongly recommend connecting a serial / UART console so that you can see more information about what's going on in the U-Boot and Linux console messages. Currently there's no support for HDMI output in these builds, so the serial console is the only way to see UART messages.
 
 ## Instructions for RockPro64
 
