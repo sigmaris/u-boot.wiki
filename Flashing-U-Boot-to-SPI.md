@@ -1,6 +1,6 @@
 Before trying to use SPI flash, I strongly recommend connecting a serial / UART console so that you can see more information about what's going on in the U-Boot and Linux console messages.
 
-## Steps
+## Instructions for RockPro64
 
 Download flash_spi.img.gz from the [latest release](https://github.com/sigmaris/u-boot/releases), uncompress it and write it to an SD card.
 
