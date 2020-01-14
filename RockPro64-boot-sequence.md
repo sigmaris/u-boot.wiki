@@ -14,11 +14,11 @@ This means, for U-Boot, the idbloader.img containing the U-Boot TPL & SPL code w
 
 ## U-Boot TPL
 
-The first executable code from U-Boot to be loaded is the TPL (Tertiary Program Loader), this is a small program which has to fit in the CPU's internal SRAM only since the main RAM is not yet initialised. It initialises the LPDDR4 RAM and then returns control to the Boot ROM. When building mainline u-boot, this is contained in the first part of the built idbloader.img file.
+The first executable code from U-Boot to be loaded is the TPL (Tertiary Program Loader), this is a small program which has to fit in the CPU's internal SRAM only since the main RAM is not yet initialised. It initialises the LPDDR4 RAM and then returns control to the Boot ROM. When building mainline U-Boot, this is contained in the first part of the built idbloader.img file.
 
 ## U-Boot SPL
 
-After the TPL returns control to the Boot ROM, the boot ROM loads and executes the U-Boot SPL. When building mainline u-boot, this is contained in the second part of the built idbloader.img file.
+After the TPL returns control to the Boot ROM, the boot ROM loads and executes the U-Boot SPL. When building mainline U-Boot, this is contained in the second part of the built idbloader.img file.
 
 At this point, the Boot ROM's job is finished. The job of the SPL is mainly to figure out where to load U-Boot proper and ARM Trusted Firmware from (these are packaged together in the u-boot.itb file), load them, execute ATF then U-Boot proper. The SPL looks at a value passed from the Boot ROM to figure out which device it was booted from, then tries to load the contents of u-boot.itb from the same device - this is set up by the "u-boot,spl-boot-order" value in arch/arm/dts/rk3399-rockpro64-u-boot.dtsi in the U-Boot source. The location that the SPL searches for u-boot.itb at is configurable at U-Boot build time - the default locations for these builds are:
 
