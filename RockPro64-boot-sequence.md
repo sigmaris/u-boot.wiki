@@ -33,4 +33,6 @@ The job of this firmware is to set up some security features of the ARM CPU and 
 
 This is the main U-Boot program, its job is to read the U-Boot environment from SPI Flash or eMMC/SD (depending on the build), scan devices for bootable files, load the operating system kernel and start it. This is where support for additional boot devices is added, e.g. support for USB, NVMe, SATA and network boot.
 
+The location U-Boot tries to load the environment from is set at U-Boot build time. The SPI builds in this repository are configured to load environment from SPI Flash, the MMC builds are configured to load it from eMMC.
+
 By default it scans each supported boot device (listed in the boot_targets variable) for an extlinux config file, a U-Boot script, or an EFI boot executable. The order of preference among devices can be changed by changing the boot_targets variable and then saving that to the U-Boot environment in SPI flash or on eMMC.
